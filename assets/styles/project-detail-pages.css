@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+body { margin: 0; color: #121212; background: #fff; font-family: Geist, Arial, sans-serif; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3, p, dd { overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; display: block; }
+.cover {
+  padding: clamp(72px, 8vw, 110px) 20px clamp(32px, 4.7vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, calc(2px + 3.35vw), 48px);
+  text-align: center;
+}
+.focuscycle { background: #e6e9db; }
+.remote-therapy { background: #c9dadc; }
+.cover-heading { width: min(1100px, 100%); }
+.cover h1 { color: #0f0f0f; font: 700 var(--cover-title-size)/1.34 Poppins, sans-serif; }
+.subtitle { color: #4a4a4a; font: 600 clamp(14px, calc(8px + .86vw), 20.32px)/1.48 Geist, sans-serif; }
+.details dd { color: #4a4a4a; }
+.cover-media { max-width: 100%; }
+.cover-media img { width: 100%; }
+.focuscycle .cover-media { width: 420px; }
+.remote-therapy .cover-media { width: 520px; }
+/* Each figure and text block follows its visible Figma column. */
+.project-section {
+  display: flow-root;
+  padding-bottom: var(--after, 0);
+}
+.sage { background: #e6e9db; }
+.project-section > * {
+  width: min(var(--width, var(--project-width)), calc(100% - 2 * var(--project-gutter)));
+  margin-left: max(var(--project-gutter), calc((100% - 1383px) / 2 + var(--left, 300px)));
+  margin-top: var(--before, 0);
+  min-height: var(--min-height, 0);
+}
+.project-section h2 { font: var(--chapter-heading); }
+.focuscycle ~ .project-section h2 {
+  letter-spacing: -.765px;
+}
+.project-section hr {
+  border: 0;
+  height: 1px;
+  background: #a6a6a6;
+  margin-bottom: 0;
+}
+.project-section h3 { font: italic 600 19px/25px Inter, sans-serif; }
+.project-section p { font: var(--chapter-copy); color: #666; }
+.focuscycle ~ .project-section p { font-family: Geist, sans-serif; line-height: 21px; }
+.project-section figure img { width: 100%; }
+.project-section .subject {
+  display: inline-block;
+  color: #595959;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.38px;
+}
+.project-section .subject span { margin-right: .4em; }
+.focuscycle ~ .project-section .design-question {
+  text-align: center;
+  font: var(--chapter-heading);
+  letter-spacing: -.8px;
+}
+.design-question span { display: block; color: #73756e; font: 600 26.83px/48px Poppins, sans-serif; }
+.project-section .technical-label { font: 600 17.45px/1.3 Geist, sans-serif; }
+@media (max-width: 700px) {
+  .subtitle { font-size: 14px; line-height: 1.5; }
+  .project-section { padding-bottom: min(var(--after, 0px), 40px); }
+  .project-section > * { min-height: 0; margin-top: min(var(--before, 0px), 34px); }
+  .focuscycle ~ .project-section .design-question { line-height: 1.3; }
+  .design-question span { font-size: 19px; line-height: 1.4; margin-top: 8px; }
+}

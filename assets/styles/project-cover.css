@@ -1,0 +1,43 @@
+:root {
+  --project-width: 783px;
+  --project-gutter: 20px;
+  --project-column: min(var(--project-width), calc(100% - 2 * var(--project-gutter)));
+}
+.project-cover {
+  --cover-title-size: clamp(25px, calc(9.35px + 4.1vw), 64.76px);
+  --meta-rule-gap: clamp(10px, 1.2vw, 14.5px);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.project-meta {
+  width: min(100%, 894px);
+  max-width: 894px;
+  margin-inline: auto;
+  font-family: Geist, sans-serif;
+  text-align: center;
+}
+.project-meta dt {
+  font-size: clamp(10px, 1.08vw, 12.7px);
+  font-weight: 700;
+  line-height: 1.32;
+}
+.project-meta dd {
+  margin: 8.5px 0 0;
+  font-size: clamp(11px, 1.18vw, 13.97px);
+  line-height: 1.29;
+}
+.project-meta > div + div::before {
+  content: "";
+  display: block;
+  width: min(80%, 711px);
+  margin: var(--meta-rule-gap) auto;
+  border-top: 1px solid currentColor;
+  opacity: .5;
+}
+.project-cover .cover-actions > :is(a, button) {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  font: 500 12px/16px Geist, sans-serif;
+}

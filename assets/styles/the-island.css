@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #212121; font-family: Geist, Arial, sans-serif; }
+h1, h2, p, dl, dd { margin: 0; }
+.project-cover { text-align: center; padding: 94px 20px 0; }
+h1 { font: 700 var(--cover-title-size)/1.5 Poppins, sans-serif; }
+.subtitle { margin-top: 3px; font: 600 20.32px/1.3 Geist, sans-serif; }
+dl { margin: 46px auto 40px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.project-cover img, .chapter img { display: block; width: 100%; height: auto; margin-inline: auto; }
+.project-cover img { max-width: 783px; }
+.content { width: var(--project-column); margin: 40px auto 90px; }
+.intro { max-width: 526px; font: var(--chapter-copy); }
+.chapter, .gallery { margin-top: clamp(60px, 7.25vw, 100px); }
+h2 { font: var(--chapter-heading); }
+.chapter h2 { border-bottom: 1px solid #888; padding-bottom: 14px; margin-bottom: 32px; }
+.chapter img + img { margin-top: 24px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair img + img { margin-top: 0; }
+.detail img { max-width: 553px; }
+.material { margin-top: 50px; }
+.material img { max-width: 471px; }
+.exterior { margin-top: 64px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 43px; }
+.tiles a { position: relative; aspect-ratio: 1; background: white; }
+.tiles img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tiles a:first-child img { object-fit: cover; }
+.more { position: absolute; inset: 0; display: grid; place-items: center; background: #0009; color: white; font: 600 clamp(16px, 4vw, 35px)/1 Geist, sans-serif; }
+.project-gallery-viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: white; overflow: hidden; background: transparent; }
+.project-gallery-viewer::backdrop { background: rgb(0 0 0 / 42%); }
+body:has(.project-gallery-viewer[open]) { overflow: hidden; }
+.project-gallery-viewer header {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  font-family: Geist, sans-serif;
+  font-weight: 500;
+}
+.project-gallery-viewer strong, #counter { display: block; }
+.project-gallery-viewer strong { font-size: 28px; font-weight: inherit; }
+#counter { margin-top: 4px; font-size: 13px; }
+.image-stage { position: absolute; inset: min(100px, 18dvh) 80px; overflow: clip; --lift-shadow: 0 12px 36px 3px rgb(0 0 0 / 38%); overflow-clip-margin: 80px; }
+.slide-track { display: flex; width: 100%; height: 100%; }
+.slide { position: relative; flex: 0 0 100%; }
+.image-stage img { position: absolute; inset: 0; width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto; transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+.project-gallery-viewer button { position: absolute; width: 52px; height: 52px; border: 0; color: white; background: transparent; font: 400 44px/1 Geist, sans-serif; cursor: pointer; }
+.previous, .next { top: 50%; transform: translateY(-50%); }
+.previous { left: 18px; }
+.next, .close { right: 18px; }
+.close { top: 16px; }
+:focus-visible { outline: 2px solid #568eee; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .project-cover { padding-top: 56px; }
+  .subtitle { font-size: 14px; }
+  dl { margin-top: 30px; }
+  .chapter, .gallery { margin-top: 60px; }
+  .pair { gap: 8px; }
+  .tiles { gap: 6px; margin-top: 24px; }
+  .project-gallery-viewer header { left: 16px; top: 16px; }
+  .project-gallery-viewer strong { font-size: 22px; }
+  .image-stage { inset: min(86px, 18dvh) 16px; }
+  .previous, .next { top: auto; bottom: 12px; transform: none; }
+}
+
+@media (hover: hover) {
+  .original:hover { transform: scale(1.015); box-shadow: var(--lift-shadow); }
+  .project-gallery-viewer:has(.original:hover) header { opacity: 1; }
+}
+.project-gallery-viewer.show-info .original { transform: scale(1.015); box-shadow: var(--lift-shadow); }
+.project-gallery-viewer.show-info header { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .image-stage img { transition: none; }
+}

@@ -1,0 +1,52 @@
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/geist-variable.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/poppins-bold.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/poppins-semibold.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/inter-variable.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/inter-italic.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Edu QLD Beginner';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/edu-qld-beginner.ttf) format('truetype');
+}
+
+:root {
+  --chapter-heading: 700 38px/1.22 Poppins, sans-serif;
+  --chapter-copy: 400 12px/1.5 Geist, sans-serif;
+  --reading-copy: 400 14px/22px Geist, sans-serif;
+  --reading-width: 480px;
+}

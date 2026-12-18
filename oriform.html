@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OriForm — Programmable Kresling Origami</title>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <link rel="stylesheet" href="assets/styles/project-cover.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/styles.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/oriform.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <script defer src="assets/scripts/site-footer.js?v=home-links"></script>
+  <script src="assets/scripts/site-navigation.js?v=nav-slow1"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <script defer src="assets/scripts/site-header.js?v=about1"></script>
+</head>
+<body data-dark-cover>
+<main>
+  <header class="hero project-cover">
+    <div class="hero-heading">
+      <h1>OriForm</h1>
+      <p>Programmable Kresling Origami for Actuation Systems</p>
+    </div>
+    <dl class="hero-details project-meta">
+      <div><dt>Keywords</dt><dd>Actuation / Tangible Interface / Visualization / Material / Origami</dd></div>
+      <div><dt>Tools</dt><dd>Python / Digital Fabrication / Rhino &amp; Grasshopper / Arduino IDE / 3D Print</dd></div>
+      <div><dt>Time</dt><dd>2025</dd></div>
+    </dl>
+    <img class="hero-model" src="assets/kresling/prototype-carousel.gif" width="238" height="238" alt="The Kresling lamp changes its shape and redirects its light.">
+    <a class="simulate-link" href="#simulation"><span>Simulate It !</span></a>
+  </header>
+
+  <section class="chapter overview">
+    <h2>Kresling Origami</h2>
+    <img id="origami-geometry" data-figure="折纸结构" loading="lazy" src="assets/kresling/origami-geometry.webp" width="1567" height="478" alt="Kresling origami geometry and axial motion.">
+    <img id="origami-interaction" data-figure="交互动作" class="next-figure" style="--figure-gap: 8.48756%" loading="lazy" src="assets/kresling/origami-interaction.webp" width="1567" height="987" alt="Eight diagrams showing Kresling unit interaction and deformation.">
+  </section>
+  <section class="roadmap">
+    <div class="chapter">
+      <h2>Design Roadmap</h2>
+      <p>The goal is not to define a specific product, but to outline a design space for actuated tangible interfaces driven by origami-based mechanisms</p>
+      <img id="roadmap" data-figure="设计路线图" src="assets/kresling/roadmap.webp" width="1566" height="1178" alt="Roadmap linking self-transformation, actuation, display and collective behavior.">
+    </div>
+  </section>
+
+  <section class="chapter sim-section" aria-labelledby="sim-title">
+    <h2 id="sim-title">Simulation</h2>
+    <p>To support rapid exploration before physical fabrication, I developed a computational tool that allows designers to configure Kresling units, preview motion, and test spatial arrangements digitally.</p>
+    <iframe id="simulation" src="kresling.html" title="Interactive Kresling origami simulator"></iframe>
+  </section>
+
+  <section class="chapter prototyping">
+    <h2>Prototyping</h2>
+    <img id="assembly" data-figure="原型组装" loading="lazy" src="assets/kresling/assembly.webp" width="1567" height="780" alt="Six photographs of the Kresling prototype assembly.">
+    <img id="actuation-unit" data-figure="驱动单元" class="next-figure" style="--figure-gap: 3.06513%" loading="lazy" src="assets/kresling/actuation-unit.webp" width="1567" height="1438" alt="An annotated exploded view of the Kresling actuation unit.">
+  </section>
+  <section class="chapter evaluation">
+    <h2>Technical Evaluation</h2>
+    <img id="performance-test" data-figure="测试照片" loading="lazy" src="assets/kresling/performance-test.webp" width="1566" height="655" alt="Two annotated photographs of the Kresling performance test.">
+    <img id="pitch-chart" data-figure="测试曲线" class="next-figure" style="--figure-gap: 4.27842%" loading="lazy" src="assets/kresling/pitch-chart.webp" width="1566" height="763" alt="Pitch over time with photographs of the tested positions.">
+    <img id="wiring" data-figure="接线图" class="next-figure" style="--figure-gap: 2.68199%" loading="lazy" src="assets/kresling/wiring.webp" width="1566" height="737" alt="Arduino, gyroscope, motor drivers and control strings in the technical workflow.">
+  </section>
+  <section class="chapter lamp">
+    <h2>Application Scenario <span>| Adaptive Desk Lamp</span></h2>
+    <p>The serial connection of Kresling modules enables the desk lamp to achieve axial telescoping, folding, and asymmetric bending. An embedded VLM recognizes scenes in real time, mapping them into motion commands to realize the “robotization of everyday objects.”</p>
+    <img id="lamp-focus" data-figure="台灯聚焦" loading="lazy" src="assets/kresling/lamp-focus.webp" width="1567" height="876" alt="The desk lamp aligns its lighting with the object of focus.">
+    <img id="activity-following" data-figure="动作跟随六宫格" class="next-figure" style="--figure-gap: 3.19081%" loading="lazy" src="assets/kresling/activity-following.webp" width="1567" height="747" alt="Six labeled examples of the lamp responding to activities and gestures.">
+  </section>
+  <section class="chapter data">
+    <h2>Application Scenario <span>| Data Physicalization</span></h2>
+    <img id="data-model" data-figure="数据模型" loading="lazy" src="assets/kresling/data-model.webp" width="1566" height="1171" alt="A physical matrix of modules reproduces data from a computer.">
+    <img id="heatmap" data-figure="热力图对照" class="next-figure" style="--figure-gap: 2.87356%" loading="lazy" src="assets/kresling/heatmap.webp" width="1566" height="1014" alt="Two heatmaps and their corresponding physical module configurations.">
+  </section>
+  <section class="chapter scene">
+    <h2>Scene Physicalization</h2>
+    <h3>Visual Scene &amp; Tactile Feedback</h3>
+    <img id="virtual-scene" data-figure="虚拟场景对照" loading="lazy" src="assets/kresling/virtual-scene.webp" width="1566" height="469" alt="Two virtual tree scenes and the corresponding surfaces.">
+    <img id="tactile-feedback" data-figure="触觉反馈对照" class="next-figure" style="--figure-gap: 3.06513%" loading="lazy" src="assets/kresling/tactile-feedback.webp" width="1566" height="585" alt="Two photographs of tactile feedback from the physical surfaces.">
+  </section>
+</main>
+<script>
+  if (new URLSearchParams(location.search).has('spacing')) {
+    const script = document.createElement('script');
+    script.src = 'assets/scripts/oriform-spacing.js';
+    document.body.append(script);
+  }
+</script>
+</body>
+</html>

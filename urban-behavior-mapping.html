@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Behavior Mapping for Public Space Assessment</title>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <link rel="stylesheet" href="assets/styles/project-cover.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/urban-behavior-mapping.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <script defer src="assets/scripts/site-footer.js?v=home-links"></script>
+  <script src="assets/scripts/site-navigation.js?v=nav-slow1"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <script defer src="assets/scripts/project-video.js"></script>
+  <script defer src="assets/scripts/site-header.js?v=about1"></script>
+</head>
+<body>
+  <main>
+    <header class="project-cover">
+      <h1>Urban Behavior Mapping for Public Space Assessment</h1>
+      <p class="subtitle">A Computer Vision Approach to Pedestrian Analysis in Venice</p>
+      <dl class="project-meta">
+        <div><dt>Keywords</dt><dd>Urban Study / Behavioral Mapping / Pedestrian Tracking / Computer Vision / Visualization</dd></div>
+        <div><dt>Tools</dt><dd>Python / Ultralytics YOLOv10x / OSNet-IBN</dd></div>
+        <div><dt>Time</dt><dd>2025</dd></div>
+      </dl>
+      <nav class="cover-actions" aria-label="Project links">
+        <button type="button" disabled>Code</button>
+        <a class="video-link" href="#project-video">Video</a>
+        <a href="https://www.veniceurbanlab.org/en/elementi/urban-behavior-mapping-for-public-space-assessment" target="_blank" rel="noopener">Paper</a>
+      </nav>
+      <video id="project-video" controls playsinline preload="metadata" tabindex="0"
+        width="1920" height="1082" aria-label="Urban Behavior Mapping for Public Space Assessment"
+        poster="assets/urban-behavior/video-poster.jpg" src="assets/urban-behavior/campo.mp4"></video>
+    </header>
+    <section class="chapter reading">
+      <h2>Abstract</h2>
+      <p>Focusing on Campo San Giacomo di Rialto in Venice, this study aims to develop a method for analysing open public spaces through pedestrian trajectories and activity states. It uses computer vision to track pedestrians in fixed-camera imagery and map where they walk or move slowly across observation periods. The proposed method divides the walkable area into spatial units based on physical connectivity. Observed trajectories link these units, while low-speed occupancy describes how their use varies over time. The study proposes linking the units to the surrounding street network through the square’s entrances, so that urban network analysis can account for activity within the square.</p>
+    </section>
+    <section class="chapter">
+      <h2>Campo San Giacomo di Rialto</h2>
+      <p>The Church of San Giacomo faces the campo. A drinking fountain occupies its centre, and arcades line the commercial edge.</p>
+      <figure class="site-pair">
+        <img src="assets/urban-behavior/location.webp" width="1325" height="1314" loading="lazy" alt="Location of Campo San Giacomo di Rialto within Venice">
+        <img src="assets/urban-behavior/campo.webp" width="1317" height="744" loading="lazy" alt="Campo San Giacomo di Rialto with its church, fountain and arcades">
+      </figure>
+    </section>
+    <section class="chapter">
+      <h2>From Observation to Data</h2>
+      <h3>Study site and photographic sample</h3>
+      <p>A fixed camera at the northern corner recorded 1,189 photographs across eight sessions in April 2025. The nominal interval was 2 s. Table 1 gives the sample and nominal duration for each session.</p>
+      <div class="table-scroll" role="region" aria-label="Table 1" tabindex="0">
+        <table>
+          <caption>Table 1. Photographic sampling at Campo San Giacomo di Rialto, April 2025.</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Nominal start time</th><th scope="col">Photographs analysed</th><th scope="col">Nominal duration (s)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>25 April</td><td>10:00</td><td>120</td><td>240</td></tr>
+            <tr><td>25 April</td><td>16:00</td><td>115</td><td>230</td></tr>
+            <tr><td>26 April</td><td>10:00</td><td>180</td><td>360</td></tr>
+            <tr><td>26 April</td><td>16:00</td><td>180</td><td>360</td></tr>
+            <tr><td>29 April</td><td>10:00</td><td>180</td><td>360</td></tr>
+            <tr><td>29 April</td><td>16:00</td><td>156</td><td>312</td></tr>
+            <tr><td>30 April</td><td>10:00</td><td>79</td><td>158</td></tr>
+            <tr><td>30 April</td><td>16:00</td><td>179</td><td>358</td></tr>
+            <tr class="total"><td>Total</td><td>—</td><td>1,189</td><td>2,378</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Pedestrian detection and coordinate mapping</h3>
+      <p>YOLOv10x detected pedestrians in each photograph. Their positions were projected onto the site plan and linked within each session.</p>
+      <ol class="workflow">
+        <li><strong>Image acquisition</strong><span>Fixed camera, nominal 2 s interval</span></li>
+        <li><strong>Person detection</strong><span>YOLOv10x · confidence threshold 0.25</span></li>
+        <li><strong>Coordinate mapping</strong><span>Box-base positions projected to the site plan</span></li>
+        <li><strong>Identity association</strong><span>OSNet-IBN appearance features</span></li>
+        <li><strong>Track processing</strong><span>Filter links, interpolate gaps and classify speed</span></li>
+        <li><strong>Spatial analysis</strong><span>Relative heatmaps and trajectories</span></li>
+      </ol>
+      <figure><img src="assets/urban-behavior/detections.webp" width="2400" height="1350" loading="lazy" alt="Pedestrian detection boxes in a photograph of the campo"></figure>
+      <p>For each session, 7–16 matching landmarks in the camera image and site plan defined the coordinate transformation.</p>
+      <figure class="projection"><img src="assets/urban-behavior/projection.webp" width="2000" height="1859" loading="lazy" alt="Matched landmarks in the site plan and camera image, the rectified photograph and its overlay on the plan"></figure>
+      <h3>Trajectory reconstruction and spatial measures</h3>
+      <p>OSNet-IBN linked detections by appearance. A retained ID needed a segment with at least three measured positions. Gaps of up to four frames were interpolated when their endpoints lay within 8 m.</p>
+      <p>Speed was estimated from the distance and nominal time between measured positions. Interpolated positions inherited the same speed class.</p>
+      <div class="table-scroll" role="region" aria-label="Table 2" tabindex="0">
+        <table>
+          <caption>Table 2. Speed thresholds for classifying movement and excluding map links.</caption>
+          <colgroup><col style="width:25.67%"><col style="width:21.07%"><col></colgroup>
+          <thead>
+            <tr><th scope="col">Movement class or exclusion rule</th><th scope="col">Estimated speed</th><th scope="col">Use in the analysis</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Stationary or slow-moving</td><td>Below 0.5 m/s</td><td>Included in the low-speed heatmap and trajectory map</td></tr>
+            <tr><td>Walking</td><td>From 0.5 to below 1.6 m/s</td><td>Included in the walking heatmap and moving-trajectory map</td></tr>
+            <tr><td>Fast-moving</td><td>From 1.6 to 4.0 m/s, inclusive</td><td>Included in the moving-trajectory map</td></tr>
+            <tr><td>Exclusion threshold</td><td>Above 4.0 m/s</td><td>Break the connection between the two measured positions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="chapter results">
+      <h2>Spatial Behavior Analysis and <span>Visualization</span></h2>
+      <h3>Detection validation</h3>
+      <p>Across 128 manually annotated photographs, 3,719 detections matched a person. Precision was 91.4%, recall 88.0% and F1 89.6%. These scores measure frame-level detection on the sample used to select detector settings.</p>
+      <div class="table-scroll" role="region" aria-label="Table 3" tabindex="0">
+        <table>
+          <caption>Table 3. YOLOv10x pedestrian detection against manual annotations in 16 photographs per session (128 photographs overall).</caption>
+          <thead>
+            <tr><th scope="col">Observation session</th><th scope="col">Manual boxes</th><th scope="col">Detector boxes</th><th scope="col">Matched boxes</th><th scope="col">Precision (%)</th><th scope="col">Recall (%)</th><th scope="col">F1 score (%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>25 Apr 10:00</td><td>326</td><td>353</td><td>317</td><td>89.8</td><td>97.2</td><td>93.4</td></tr>
+            <tr><td>25 Apr 16:00</td><td>648</td><td>592</td><td>564</td><td>95.3</td><td>87.0</td><td>91.0</td></tr>
+            <tr><td>26 Apr 10:00</td><td>604</td><td>600</td><td>539</td><td>89.8</td><td>89.2</td><td>89.5</td></tr>
+            <tr><td>26 Apr 16:00</td><td>628</td><td>610</td><td>562</td><td>92.1</td><td>89.5</td><td>90.8</td></tr>
+            <tr><td>29 Apr 10:00</td><td>487</td><td>499</td><td>440</td><td>88.2</td><td>90.3</td><td>89.2</td></tr>
+            <tr><td>29 Apr 16:00</td><td>390</td><td>397</td><td>348</td><td>87.7</td><td>89.2</td><td>88.4</td></tr>
+            <tr><td>30 Apr 10:00</td><td>597</td><td>516</td><td>483</td><td>93.6</td><td>80.9</td><td>86.8</td></tr>
+            <tr><td>30 Apr 16:00</td><td>547</td><td>503</td><td>466</td><td>92.6</td><td>85.2</td><td>88.8</td></tr>
+            <tr class="total"><td>Overall</td><td>4,227</td><td>4,070</td><td>3,719</td><td>91.4</td><td>88.0</td><td>89.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Mapped positions and retained trajectories</h3>
+      <p>The detector returned 37,593 person boxes. Each dot maps one appearance in one photograph, so a person can contribute several dots.</p>
+      <figure><img src="assets/urban-behavior/observed-positions.webp" width="2400" height="1229" loading="lazy" alt="Detected pedestrian positions across four dates, with morning sessions above afternoon sessions"></figure>
+      <figure><img src="assets/urban-behavior/trajectories.webp" width="2400" height="1209" loading="lazy" alt="Reconstructed trajectories across the eight observation sessions"></figure>
+      <h3>Low-speed activity</h3>
+      <p>Low-speed concentrations shifted between sessions. On 29 April the strongest concentration moved from the interior in the morning to the southern edge in the afternoon.</p>
+      <figure><img src="assets/urban-behavior/low-speed-heatmaps.webp" width="2400" height="1367" loading="lazy" alt="Relative concentrations of low-speed activity by date and time"></figure>
+      <p>Repeated observations can overlap when a pedestrian moves little. Short displacements alone cannot distinguish waiting from other activities.</p>
+      <figure><img src="assets/urban-behavior/low-speed-tracks.webp" width="2400" height="1209" loading="lazy" alt="Low-speed trajectory segments in the eight sessions"></figure>
+      <h3>Walking connected paths</h3>
+      <p>On 26 April at 10:00, one walking band crossed the interior diagonally and another followed the southern edge. A southern band appeared in all four afternoon sessions.</p>
+      <figure><img src="assets/urban-behavior/walking-heatmaps.webp" width="2400" height="1367" loading="lazy" alt="Relative intensity of walking positions in each session"></figure>
+      <p>The trajectory map shows where consecutive detections support a continuous path and where a gap required interpolation.</p>
+      <figure><img src="assets/urban-behavior/moving-tracks.webp" width="2400" height="1209" loading="lazy" alt="Walking and faster-moving trajectory segments by date and time"></figure>
+    </section>
+    <section class="chapter reading">
+      <h2>Discussion &amp; Conclusion</h2>
+      <p>Low-speed activity and through-movement occupied overlapping parts of the campo. On 29 April in the afternoon, both concentrated along its southern edge.</p>
+      <p>Eight short sessions and one camera limit the interpretation of routes and pauses. Occlusion, projection error and gaps affect reconstructed paths. Manual annotations assessed detection within individual frames.</p>
+      <p>Direct observation along the southern edge could distinguish passing, waiting and other uses that produce similar displacements.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+html { scroll-behavior: smooth; }
+body { background: #000; color: #fff; }
+.hero { --height: 940.675; }
+.hero-model { width: calc(310 * var(--u)); height: auto; top: calc(487.8 * var(--u)); }
+.simulate-link {
+  position: absolute; left: 50%; top: calc(857 * var(--u)); transform: translateX(-50%);
+  display: inline-grid; align-items: center; min-height: 44px; color: black; text-decoration: none;
+  font: 500 13px/13.5px Geist, sans-serif;
+}
+.simulate-link span {
+  display: grid; place-items: center; min-width: 113px; height: 34px;
+  border-radius: 100px; background: white; text-underline-offset: 3px;
+  transition: transform 180ms ease-out;
+}
+@media (hover: hover) {
+  .simulate-link:hover span { transform: translateY(-4px); text-decoration: underline; }
+}
+.simulate-link:focus-visible { outline: none; }
+.simulate-link:focus-visible span { outline: 2px solid #82adff; outline-offset: 3px; text-decoration: underline; }
+.chapter { width: var(--project-column); margin-inline: auto; display: flow-root; }
+.chapter h2 { font: var(--chapter-heading); padding-bottom: 15px; border-bottom: 1px solid #555; }
+.chapter h2 span, .chapter h3 { font: italic 600 19px/1.25 Inter, sans-serif; }
+.chapter p { max-width: 442px; margin-block: 42px 0; font: var(--chapter-copy); line-height: 1.75; }
+.chapter img { display: block; width: 100%; height: auto; margin-top: 32px; }
+.overview { padding-block: 70px 155px; }
+.roadmap { background: white; color: black; padding-block: 74px 83px; }
+.roadmap h2 { border-color: #bbb; }
+.roadmap p { max-width: 511px; margin-top: 26px; position: relative; z-index: 1; }
+.roadmap img { margin-top: -25px; }
+.sim-section { padding-block: 116px 0; }
+.sim-section p { margin-top: 20px; }
+#simulation {
+  display: block; width: min(999px, calc(100vw - 40px)); height: auto; aspect-ratio: 999 / 571;
+  min-height: min(85svh, clamp(520px, calc(940px - 40vw), 740px));
+  margin: 64px 0 0 50%; transform: translateX(-50%); border: 0; border-radius: 20px;
+  scroll-margin-top: 20px; background: #f4f4f2;
+}
+.prototyping { padding-top: 165px; }
+.prototyping h2 { border: 0; }
+.evaluation { padding-top: 130px; }
+.lamp { padding-top: 174px; }
+.lamp img { margin-top: 80px; }
+.lamp img + img { margin-top: 116px; }
+.data { padding-top: 110px; }
+.scene { padding-block: 150px 125px; }
+.scene h3 { margin-top: 72px; }
+.scene img { margin-top: 10px; }
+@media (min-width: 1000px) {
+  .overview img { margin-top: 35px; }
+  .roadmap p { margin-top: 29px; }
+  .roadmap img { margin-top: -29px; }
+  .sim-section { padding-top: 124px; }
+  .sim-section p { margin-top: 22px; min-height: 41px; line-height: 1.5; color: #999; }
+  #simulation { margin-top: 65px; }
+  .prototyping { padding-top: 171px; }
+  .prototyping img { margin-top: 48px; }
+  .evaluation { padding-top: 134px; }
+  .evaluation img, .data img { margin-top: 23px; }
+  .lamp p { margin-top: 50px; }
+  .lamp img { margin-top: 79px; }
+  .lamp img + img { margin-top: 105px; }
+  .data { padding-top: 109px; }
+  .scene { padding-block: 160px 188px; }
+  .scene h3 { margin-top: 76px; }
+  .scene img { margin-top: 12px; }
+}
+@media (max-width: 700px) {
+  .hero-model { display: block; width: min(70%, 310px); margin: auto; }
+  .simulate-link { position: static; transform: none; margin-top: 20px; }
+  .chapter h2 span { display: inline-block; }
+  .chapter p { margin-top: 20px; }
+  .overview, .roadmap, .scene { padding-block: 48px; }
+  .sim-section, .prototyping, .evaluation, .lamp, .data { padding-top: 48px; }
+  .chapter img, .lamp img + img, .scene h3 { margin-top: 24px; }
+  #simulation { margin-top: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .simulate-link span { transition: none; }
+  .simulate-link:hover span { transform: none; }
+}
+
+/* Preserve the original proportional whitespace between separate figure groups. */
+.chapter img.next-figure { margin-top: var(--figure-gap); }

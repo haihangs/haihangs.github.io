@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/scripts/home-views.js?v=view-520"></script>
+<link rel="stylesheet" href="../../assets/styles/site-cursor.css">
+<script defer src="../../assets/scripts/site-cursor.js"></script>
+<title>Haihang Sun — Coordinate</title>
+<link rel="stylesheet" href="../../assets/styles/homepage.css?v=bottom-10">
+  <script src="../../assets/scripts/site-navigation.js?v=project-detail" data-ready="home-ready"></script>
+  <link rel="stylesheet" href="../../assets/styles/site-header.css?v=edges-32-20">
+<link rel="stylesheet" href="../../assets/styles/fonts.css?v=layout-20261218">
+<link rel="stylesheet" href="../../assets/styles/site-footer.css?v=bottom-10">
+<style>
+  html {scrollbar-width:none}
+  html::-webkit-scrollbar {display:none}
+  body {overflow-x:hidden;overflow-y:auto}
+  main.axis-view {position:relative; inset:auto; height:100dvh; cursor:default; touch-action:pan-y pinch-zoom}
+  main.axis-view svg {touch-action:pan-y pinch-zoom}
+  .field {position:absolute; inset:0; pointer-events:none}
+  .cover {
+    position:absolute; width:var(--diameter); height:var(--diameter); transform:translate(-50%,-50%);
+    pointer-events:auto; text-decoration:none; color:#111; border-radius:50%;
+  }
+  .cover:hover {text-decoration:none}
+  .cover::before {
+    content:""; position:absolute; inset:0; border-radius:50%; background:#000;
+    box-shadow:1px 4px 4px rgb(0 0 0 / 25%); transition:opacity .15s;
+  }
+  .cover::after {content:""; position:absolute; inset:50% auto auto 50%; width:max(44px,100%); height:max(44px,100%); transform:translate(-50%,-50%)}
+  .cover-title {
+    position:absolute; top:calc(100% + var(--label-gap)); left:50%; transform:translateX(-50%);
+    width:var(--label-width); text-align:center;
+    font:400 var(--label-size)/1.25 Prime,monospace; transition:opacity .15s;
+  }
+  .field.inspecting .cover:not(.open)::before {opacity:.2}
+  .field.inspecting .cover:not(.open) .cover-title {opacity:.55}
+  .project-ray {transition:opacity .15s}
+  .project-ray.muted {opacity:.2}
+  .cover.open {z-index:2}
+  .cover.open::before, .cover.open::after, .cover.open .cover-title {visibility:hidden}
+  .project-popup {
+    position:absolute; left:calc(50% + var(--shift-x,0px)); top:calc(50% + var(--shift-y,0px));
+    transform:translate(-50%,-50%) scale(.94); width:var(--popup-width); padding:4px; border-radius:10px;
+    max-height:calc(100dvh - 16px); overflow:auto; overscroll-behavior:contain;
+    background:white; box-shadow:0 3px 9px rgb(0 0 0 / 15%);
+    visibility:hidden; opacity:0; pointer-events:none;
+    transition:opacity .13s ease-in, transform .16s ease-in, visibility 0s .16s;
+  }
+  .cover.open .project-popup {
+    visibility:visible; opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1);
+    transition:opacity .16s ease-out, transform .23s cubic-bezier(.2,.72,.22,1), visibility 0s;
+  }
+  .project-popup img {display:block; width:100%; object-fit:contain}
+  .project-popup article {padding:9px 4px 7px; font:11px/14px Prime,monospace}
+  .project-popup strong {display:block; border-bottom:1px solid #ddd; padding-bottom:5px; font-size:15px; line-height:18px}
+  .project-popup article div {display:flex; justify-content:space-between; gap:10px; margin-top:6px; color:#555}
+  .project-popup article span {max-width:73%; text-align:right; color:#111}
+  .cover:focus-visible .project-popup {outline:2px solid black; outline-offset:2px}
+  .field.sorting .cover {pointer-events:none}
+  @media (prefers-reduced-motion:reduce) {
+    .cover::before, .cover-title, .project-ray, .cover .project-popup, .cover.open .project-popup {transition:none}
+  }
+  .axis-options {position:absolute; top:106px; left:29px; width:calc(100vw - 69.5px); display:flex; justify-content:space-between; align-items:center; z-index:3; font:16px/18px Prime}
+  .axis-options button {display:flex; align-items:center; gap:6px; padding:12px 0; margin:-12px 0}
+  .axis-options button:nth-child(2) {position:absolute;left:calc(50% + 12.5px);transform:translateX(-50%)}
+  .axis-options i {flex:none; width:55.34px; height:3.682px; background:url("../../assets/homepage/axis-bidirectional.svg") center / 100% 100% no-repeat; transform:translateY(-1px)}
+  .axis-options button:is([aria-pressed=true],:hover,:focus-visible) span {text-decoration:underline; text-underline-offset:2px}
+  @media(min-width:761px) and (max-width:860px) {.axis-options {font-size:14px;left:16px;right:16px;width:auto}}
+  @media(max-width:760px) {
+    .axis-options {left:8px;right:8px;width:auto;top:71px;font-size:clamp(10px,2.8vw,14px)}
+    .axis-options button {flex-direction:column;gap:6px;min-width:30%}
+    .axis-options button:nth-child(2) {left:50%;transform:translateX(-50%)}
+    .axis-options i {width:32px;transform:none}
+  }
+  @media(max-height:620px) {.axis-options {top:59px} .axis-view .home-views {bottom:5px; transform:translateX(-50%) scale(.7);transform-origin:bottom}}
+  @font-face { font-family: CourierPrime; src: url("../../assets/homepage/courierprime-CourierPrime-Regular.ttf"); }
+  text { font-family: CourierPrime, monospace; }
+  body { margin: 0; }
+  svg { display: block; width: 100%; height: 100dvh; touch-action: none; }
+  path { fill: none; stroke: black; }
+  .track { stroke-dasharray: 2 4; opacity: .7; stroke-width: 1.4; }
+  .origin-note {position:absolute; z-index:7; transform:translate(-50%,-50%); pointer-events:none}
+  .origin-note button {display:block; width:100%; height:100%; pointer-events:auto}
+  .origin-note button::before {
+    content:""; display:block; width:100%; height:100%; background:black; opacity:0;
+    transition:transform .24s ease-out, opacity .25s;
+  }
+  .origin-note p {
+    position:absolute; bottom:calc(100% + 23px); left:50%; width:min(80ch,94vw);
+    margin:0; color:black; text-align:center; text-wrap:balance;
+    font:400 clamp(14px,1.3vw,20px)/1.4 CourierPrime,monospace;
+    opacity:0; transform:translate(-50%,5px); transition:opacity .2s,transform .24s;
+  }
+  @media (min-width:720px) {
+    .origin-note p {white-space:pre-line; text-wrap:wrap}
+  }
+  .origin-note .pending {visibility:hidden}
+  .axis-view::before {
+    content:""; position:fixed; inset:0; background:white; pointer-events:none;
+    z-index:6; opacity:0; transition:opacity .32s ease;
+  }
+  .axis-view.reading::before {opacity:.9}
+  .reading .origin-note button::before {
+    opacity:1; transform:scale(1.36);
+    transition:transform .36s cubic-bezier(.2,1.65,.38,1),opacity .08s;
+  }
+  .reading .origin-note p {opacity:1; transform:translate(-50%,0)}
+  .axis-view:has(.cover.open) .origin-note {visibility:hidden}
+  @media (pointer:coarse) {
+    .origin-note button::after {content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .axis-view::before, .origin-note button::before {transition:none!important}
+    .reading .origin-note button::before {transform:none}
+  }
+  @media (max-height:480px) {
+    .origin-note p {font-size:12px; bottom:calc(100% + 10px)}
+  }
+</style>
+<body>
+  <script src="../../assets/scripts/site-header.js?v=about1" data-homepage data-coordinate></script>
+  <main class="axis-view">
+<svg viewBox="0 0 1383 900" role="img" aria-label="设计方向、年度进度与鼠标方向">
+  <g id="axis-row">
+    <path id="axis" stroke-width="1.25"/>
+    <g id="ends">
+      <text>Spatial</text>
+      <text id="discipline"></text>
+    </g>
+  </g>
+  <text id="date" text-anchor="middle"></text>
+  <g id="tracks"></g>
+  <circle id="start" r="4.5" fill="white" stroke="black" stroke-width="1.4"><title>January 1</title></circle>
+  <circle id="today" r="5"><title>Today</title></circle>
+  <g id="arcs"></g>
+  <rect id="origin"/>
+</svg>
+    <div class="origin-note" hidden>
+      <button type="button" lang="en" aria-label="About my practice" aria-expanded="false" aria-controls="practice"></button>
+      <p id="practice" lang="en">I see my practice as a shifting set of coordinates, where each project helps me rethink where my work belongs and where I stand.</p>
+    </div>
+  </main>
+  <script src="../../assets/scripts/site-footer.js?v=home-links"></script>
+<script>
+  const svg = document.querySelector('svg')
+  const dual = location.hash.toLowerCase() !== '#a'
+  const centers = dual ? [507.338, 876.662] : [692]
+  const radius = dual ? 184.662 : 175
+  const size = dual ? 24.46 : 36
+  const originY = dual ? 449.33 : 450
+  const tau = 2 * Math.PI
+  const origin = document.querySelector('#origin')
+  const note = document.querySelector('.origin-note')
+  for (const [key,value] of Object.entries({x:692-size/2,y:originY-size/2,width:size,height:size})) {
+    origin.setAttribute(key,value)
+  }
+  const ends = document.querySelector('#ends')
+  document.querySelector('#discipline').textContent = dual ? 'Engineering' : 'Interaction'
+  let pointer
+  function resize() {
+    const narrow = !dual && (innerWidth < 760 || innerWidth < innerHeight)
+    const compact = dual && innerWidth < 760
+    const left = dual ? (compact ? 205 : 154.59) : narrow ? 446 : 225
+    const right = dual ? (compact ? 1120 : 1180.859) : 1384-left
+    const padding = dual ? left : narrow ? 38 : 225
+    svg.setAttribute('viewBox', [left-padding,0,dual ? 1383 : right-left+2*padding,900].join(' '))
+    if (dual) {
+      const scale = svg.getScreenCTM().a
+      const side = size*scale+'px'
+      Object.assign(note.style,{width:side,height:side,left:'calc(50% + '+scale/2+'px)',top:'calc(50% - '+(450-originY)*scale+'px)'})
+    }
+    // C1 anchors the row to the full width. Only the orbit and covers
+    // should shrink to fit the height of a wide browser window.
+    const row = document.querySelector('#axis-row')
+    const scale = dual && !compact ? svg.clientWidth / (1383 * svg.getScreenCTM().a) : 1
+    row.setAttribute('transform','translate(691.5 450) scale('+scale+') translate(-691.5 -450)')
+    const axis = document.querySelector('#axis')
+    axis.setAttribute('d','M'+left+' 450H'+right)
+    axis.setAttribute('stroke-width',dual ? 1.34649 : 1.25)
+    // Compensate for the SVG scale so the labels stay at 16 CSS pixels on desktop.
+    const labelSize = Math.min(16,16*svg.clientWidth/900)
+    ends.setAttribute('font-size',dual ? (compact ? 34 : labelSize*1383/svg.clientWidth) : narrow ? 21 : 18)
+    Array.from(ends.children).forEach((el,i) => {
+      if (dual && !compact) {
+        el.setAttribute('x',i ? 1207.36 : 137.55)
+        el.setAttribute('text-anchor',i ? 'start' : 'end')
+        el.setAttribute('y',455)
+        return
+      }
+      const x = i%2 ? right : left
+      el.setAttribute('x',narrow ? x : x+(i ? (dual ? 26 : 17) : -17))
+      el.setAttribute('text-anchor', (narrow ? !i : i) ? 'start' : 'end')
+      el.setAttribute('y',narrow ? (i ? 420 : 492) : compact ? 461 : 456)
+    })
+    const date = document.querySelector('#date')
+    date.setAttribute('x',dual ? 848 : 692)
+    date.setAttribute('y',dual ? 654 : 235)
+    date.setAttribute('font-size', narrow ? (dual ? 24 : 18) : 15)
+    if (pointer) aim(pointer)
+  }
+  function arc(x,start,length,r=radius+(dual ? -4 : 12)) {
+    if (length <= 0) return ''
+    const point = a => [x+r*Math.cos(a),450+r*Math.sin(a)].join(' ')
+    const segment = a => ' A '+r+' '+r+' 0 0 1 '+point(a)
+    return 'M '+point(start)+segment(start+length/2)+segment(start+length)
+  }
+  function path(group) {
+    const p = document.createElementNS(svg.namespaceURI,'path')
+    document.querySelector(group).append(p)
+    return p
+  }
+  const starts = dual ? [Math.PI,Math.PI] : [-Math.PI/2]
+  const spans = dual ? [Math.PI,-Math.PI] : [tau]
+  const hands = centers.map((x,i) => {
+    const base = path('#tracks')
+    base.setAttribute('class','track')
+    base.setAttribute('d',arc(x,starts[i]+Math.min(0,spans[i]),Math.abs(spans[i]),radius))
+    const hand = path('#arcs')
+    if (dual) hand.setAttribute('opacity',.42)
+    hand.setAttribute('stroke-width',dual ? 7.5 : 10)
+    return hand
+  })
+  function mark(id,fraction) {
+    const i = dual && fraction >= .5 ? 1 : 0
+    const angle = starts[i]+spans[i]*(fraction*centers.length-i)
+    const marker = document.getElementById(id)
+    marker.setAttribute('cx',centers[i]+radius*Math.cos(angle))
+    marker.setAttribute('cy',450+radius*Math.sin(angle))
+  }
+  function updateDate() {
+    const now = new Date()
+    document.querySelector('#date').textContent = now.toLocaleDateString('en-GB', {
+      day: '2-digit', month: 'short', year: 'numeric'
+    })
+    const year = now.getFullYear()
+    const start = new Date(year,0,1)
+    mark('today',(now-start)/(new Date(year+1,0,1)-start))
+  }
+  if (dual) {
+    svg.setAttribute('aria-label','左上与右下半圆方向指示')
+    for (const node of svg.querySelectorAll('#date,#start,#today')) node.style.display = 'none'
+    for (const [i,x] of centers.entries()) {
+      for (const offset of [-1,1]) {
+        const tick = document.createElementNS(svg.namespaceURI,'circle')
+        tick.setAttribute('cx',x+offset*radius/Math.SQRT2)
+        tick.setAttribute('cy',450+(i ? 1 : -1)*radius/Math.SQRT2)
+        tick.setAttribute('r',5.33)
+        tick.setAttribute('stroke','black')
+        tick.setAttribute('fill','white')
+        svg.insertBefore(tick,origin)
+      }
+    }
+  } else {
+    mark('start',0)
+    updateDate()
+    setInterval(updateDate,60000)
+  }
+
+  const half = 15*Math.PI/180
+  const current = [tau-half,Math.PI-half]
+  const target = current.slice()
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  if (dual) {
+    const stage = note.closest('main')
+    const button = note.querySelector('button')
+    const sentence = note.querySelector('p')
+    const original = sentence.textContent
+    const message = original.replace(', ', ',\n')
+    const typed = document.createTextNode('')
+    const pending = document.createElement('span')
+    pending.className = 'pending'
+    sentence.setAttribute('aria-label',original)
+    sentence.setAttribute('aria-hidden','true')
+    sentence.replaceChildren(typed,pending)
+    note.hidden = false
+    let timer
+    function showNote(show) {
+      if (show===stage.classList.contains('reading')) return
+      clearTimeout(timer)
+      stage.classList.toggle('reading',show)
+      button.setAttribute('aria-expanded',String(show))
+      sentence.setAttribute('aria-hidden',String(!show))
+      if (!show) return
+      // Reserve the full line breaks so the text stays still as it appears.
+      let count = reduced.matches ? message.length : 0
+      function type() {
+        typed.data = message.slice(0,count)
+        pending.textContent = message.slice(count)
+        if (count<message.length) {
+          const delay = count===0 || message[count-1]===',' ? 140 : 30
+          count++
+          timer = setTimeout(type,delay)
+        }
+      }
+      type()
+    }
+    button.onpointerenter = e=>{ if (e.pointerType!=='touch') showNote(true) }
+    button.onpointerleave = e=>{ if (e.pointerType!=='touch') showNote(false) }
+    button.onfocus = ()=>{ if (button.matches(':focus-visible')) showNote(true) }
+    button.onblur = ()=>showNote(false)
+    button.onclick = e=>{ if (!e.detail || e.pointerType==='touch') showNote(!stage.classList.contains('reading')) }
+    window.addEventListener('pointerdown',e=>{ if (!note.contains(e.target)) showNote(false) })
+    window.addEventListener('keydown',e=>{ if (e.key==='Escape') showNote(false) })
+    window.addEventListener('blur',()=>showNote(false))
+  }
+  let frame, last
+  function draw(now) {
+    const blend = reduced.matches ? 1 : 1-Math.exp(-Math.max(1,now-last)/42)
+    last = now
+    let moving = false
+    hands.forEach((hand,i) => {
+      current[i] += (target[i]-current[i])*blend
+      if (Math.abs(target[i]-current[i]) < .0005) current[i] = target[i]
+      else moving = true
+      hand.setAttribute('d',arc(centers[i],current[i]-half,2*half))
+    })
+    frame = moving ? requestAnimationFrame(draw) : null
+  }
+  function direct(x,y,instant=false) {
+    centers.forEach((cx,i) => {
+      const high = i ? Math.PI : tau
+      const active = i ? y>450.001 : y<449.999
+      if (!active && !instant) {
+        // Stop at the rendered angle, even if a follow animation is in flight.
+        target[i] = current[i]
+        return
+      }
+      const angle = active ? Math.atan2(y-450,x-cx)+(i ? 0 : tau) : high
+      // Constrain the entire arc, including both ends, to its own semicircle.
+      target[i] = Math.max(high-Math.PI+half,Math.min(high-half,angle))
+      if (instant) current[i] = target[i]
+    })
+    if (instant || reduced.matches) {
+      if (frame) cancelAnimationFrame(frame)
+      last = performance.now()
+      draw(last)
+    } else if (!frame) {
+      last = performance.now()
+      frame = requestAnimationFrame(draw)
+    }
+  }
+  function reset() {
+    pointer = null
+    if (dual) direct(1076,363,true)
+    else hands[0].setAttribute('d',arc(692,282*tau/360,66*tau/360))
+  }
+  function aim(e) {
+    const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+    if (dual) direct(p.x,p.y)
+    else if (Math.hypot(p.x-692,p.y-450)>=1) {
+      const width = 66*tau/360
+      hands[0].setAttribute('d',arc(692,Math.atan2(p.y-450,p.x-692)-width/2,width))
+    }
+    pointer = e
+  }
+  window.addEventListener('pointermove',aim,true)
+  window.addEventListener('pointerdown',aim,true)
+  addEventListener('hashchange',() => location.reload())
+  addEventListener('keydown',e => {
+    if (['a','b'].includes(e.key.toLowerCase())) location.hash = e.key.toLowerCase()
+    if (e.key === 'Escape') reset()
+  })
+  const header = document.querySelector('.site-header')
+  const contact = header.querySelector('[popovertarget="contact"]')
+  contact.removeAttribute('popovertarget')
+  const scrollBehavior = () => reduced.matches ? 'instant' : 'smooth'
+  contact.onclick = () => document.querySelector('.site-footer').scrollIntoView({behavior:scrollBehavior()})
+  document.querySelector('#home').onclick = () => {
+    window.scrollTo({top:0,behavior:scrollBehavior()})
+    reset()
+  }
+  function syncHeader() {
+    header.classList.toggle('is-scrolled',scrollY>0)
+  }
+  syncHeader()
+  addEventListener('scroll',syncHeader,{passive:true})
+  if (dual) import('./axis-projects.js?v=adaptive-rows').then(()=>document.dispatchEvent(new Event('home-ready')))
+  else document.dispatchEvent(new Event('home-ready'))
+  reset()
+  resize()
+  addEventListener('resize',resize)
+</script>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotic Fabrication | Sun Haihang</title>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <link rel="stylesheet" href="assets/styles/figure-reader.css">
+  <script defer src="assets/scripts/figure-reader.js"></script>
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <link rel="stylesheet" href="assets/styles/project-cover.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/the-island.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/robotic-fabrication.css?v=layout-20261218">
+  <script defer src="assets/scripts/the-island.js?v=layout-20261218"></script>
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <script defer src="assets/scripts/site-footer.js?v=home-links"></script>
+  <script src="assets/scripts/site-navigation.js?v=nav-slow1"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <script defer src="assets/scripts/project-video.js"></script>
+  <script defer src="assets/scripts/site-header.js?v=about1"></script>
+</head>
+<body>
+  <main>
+    <header class="project-cover">
+      <h1>Robotic Fabrication</h1>
+      <p class="subtitle">A Hybrid Table Structure</p>
+      <dl class="project-meta">
+        <div><dt>Keywords</dt><dd>Robotic Fabrication / Structural Optimization / Digital Production / Making</dd></div>
+        <div><dt>Tools</dt><dd>ABB IRB 140 Robotic Arm / 3D Print / Grasshopper</dd></div>
+        <div><dt>Time</dt><dd>2026</dd></div>
+        <div><dt>For</dt><dd>SCI 6387: Digital Production: Design, Materials, Fabrication</dd></div>
+      </dl>
+      <video id="project-video" controls playsinline preload="metadata" tabindex="0"
+        width="1920" height="1080" aria-label="Robotic Winding for a Hybrid Table Structure"
+        poster="assets/robotic-fabrication/poster.jpg" src="assets/robotic-fabrication/robotic-winding.mp4"></video>
+    </header>
+    <div class="content">
+      <section class="chapter">
+        <h2>Winding Mechanism</h2>
+        <p class="chapter-intro">The drawings trace the thread paths across the frame. Anchors guide each turn, while a wooden support holds the frame in place during winding.</p>
+        <figure data-inspect="">
+          <svg class="mechanism" viewBox="0 0 783 382.889" role="img" aria-label="Axonometric, plan and elevation views of thread paths, two anchor details and the wooden support during winding">
+            <text x="120.91" y="15">threads</text>
+            <text x="392.48" y="15.49">anchor</text>
+            <text x="665.99" y="15">support</text>
+            <svg y="37.54" width="269.629" height="151.627" overflow="hidden">
+              <image href="assets/robotic-fabrication/drawing.webp" y="-75.01%" width="173.27%" height="475.76%" preserveAspectRatio="none"/>
+            </svg>
+            <svg x="11.42" y="179.36" width="269.629" height="203.532" overflow="hidden">
+              <image href="assets/robotic-fabrication/drawing.webp" x="-132.59%" y="-75.01%" width="232.59%" height="475.76%" preserveAspectRatio="none"/>
+            </svg>
+            <image href="assets/robotic-fabrication/anchor.webp" x="315.93" y="52.66" width="196.803" height="147.602"/>
+            <image href="assets/robotic-fabrication/underside.webp" x="317.39" y="210.07" width="196.803" height="147.602"/>
+            <svg x="595.29" y="52.17" width="187.705" height="305.204" overflow="hidden">
+              <image href="assets/robotic-fabrication/support.webp" y="-9.17%" width="100%" height="109.25%"/>
+            </svg>
+          </svg>
+        </figure>
+      </section>
+      <section class="chapter">
+        <h2>End Effector</h2>
+        <p class="chapter-intro">A spool mounted on the robotic arm feeds thread through a pulley and out of the nozzle, which guides the thread around each anchor.</p>
+        <figure data-inspect="">
+          <svg class="effector" viewBox="0 0 783 392.708" role="img" aria-label="Diagram and photograph of the winding tool with M5 bolt, eye-pin, spool, pulley and nozzle">
+            <image href="assets/robotic-fabrication/assembly.webp" width="337.159" height="392.708" preserveAspectRatio="xMidYMid slice"/>
+            <image href="assets/robotic-fabrication/effector.webp" x="523.13" width="259.87" height="346.819"/>
+            <image href="assets/robotic-fabrication/imgVector87.svg" x="196.362" y="23.992"/>
+            <text x="360.83" y="28.48">M5 Bolt</text>
+            <image href="assets/robotic-fabrication/imgVector88.svg" x="218.812" y="80.122"/>
+            <text x="360.83" y="84.61">Eye-pin</text>
+            <image href="assets/robotic-fabrication/imgVector86.svg" x="167.172" y="120.532"/>
+            <text x="360.83" y="125.02">Spool System</text>
+            <image href="assets/robotic-fabrication/imgVector84.svg" x="204.662" y="201.922"/>
+            <text x="360.83" y="206.41">Pulley System</text>
+            <image href="assets/robotic-fabrication/imgVector84.svg" x="204.662" y="360.772"/>
+            <text x="360.83" y="365.26">Nozzle</text>
+          </svg>
+        </figure>
+      </section>
+      <section class="chapter">
+        <h2>Final Display</h2>
+        <p class="chapter-intro">A clear sheet rests on the frame. The side view shows the threads beneath the models, while the view from above reveals how the models sit over the frame.</p>
+        <figure class="display">
+          <img src="assets/robotic-fabrication/0452.webp" width="2400" height="1350" alt="Wound frame resting upside down on a wooden stand">
+          <div class="views">
+            <div><img src="assets/robotic-fabrication/0470.webp" width="2400" height="1350" alt="Side view of the completed table supporting architectural models"></div>
+            <div><img src="assets/robotic-fabrication/0471.webp" width="2400" height="1350" alt="Models on the clear tabletop seen from above"></div>
+          </div>
+        </figure>
+      </section>
+      <section class="gallery">
+        <h2>Project gallery</h2>
+        <div class="tiles">
+          <a href="assets/robotic-fabrication/0470.webp" aria-label="Open Architectural models on the finished table, image 1 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0470-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0450.webp" aria-label="Open Inverted frame with wound threads, image 2 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0450-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0455.webp" aria-label="Open Thread paths around the anchors, image 3 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0455-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0471.webp" aria-label="Open Models above the transparent tabletop, image 4 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0471-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0467.webp" aria-label="Open Table with a section model, image 5 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0467-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0349.webp" aria-label="Open Winding tool on a black background, image 6 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0349-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0419.webp" aria-label="Open Front view of the mounted winding tool, image 7 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0419-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/0428.webp" aria-label="Open Robotic arm winding the frame, image 8 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/0428-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/anchor.webp" aria-label="Open Upper anchor detail, image 9 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/anchor-thumb.webp" alt=""></a>
+          <a href="assets/robotic-fabrication/support.webp" aria-label="Open Wooden support and robotic arm, image 10 of 18"><img loading="lazy" width="432" height="432" src="assets/robotic-fabrication/support-thumb.webp" alt=""><span class="more" aria-hidden="true">+8</span></a>
+          <a href="assets/robotic-fabrication/0354.webp" aria-label="Open Side view of the winding tool, image 11 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/0418.webp" aria-label="Open Threading the frame in the workshop, image 12 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/0423.webp" aria-label="Open Nozzle and pulley assembly, image 13 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/0426.webp" aria-label="Open Robotic arm and work area, image 14 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/underside.webp" aria-label="Open Anchors beneath the frame, image 15 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/effector.webp" aria-label="Open Mounted end effector, image 16 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/0452.webp" aria-label="Open Wound frame on its support, image 17 of 18" hidden></a>
+          <a href="assets/robotic-fabrication/0462.webp" aria-label="Open Crossing threads between supports, image 18 of 18" hidden></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog class="project-gallery-viewer" aria-labelledby="viewer-title">
+    <header><strong id="viewer-title">Robotic Fabrication</strong><span id="counter" aria-live="polite"></span></header>
+    <button type="button" class="close" aria-label="Close gallery" autofocus>×</button>
+    <button type="button" class="previous" aria-label="Previous image">‹</button>
+    <div class="image-stage"><div class="slide-track"></div></div>
+    <button type="button" class="next" aria-label="Next image">›</button>
+  </dialog>
+</body>
+</html>

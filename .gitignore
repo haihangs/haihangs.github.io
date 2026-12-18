@@ -1,0 +1,16 @@
+# Track only files distributed with the live website.
+/*
+!/.gitignore
+!/.nojekyll
+!/*.html
+!/assets/
+!/work/
+/work/*
+!/work/tools/
+!/work/Homepage-Relations/
+/work/tools/*
+!/work/tools/axis.html
+!/work/tools/axis-projects.js
+/work/Homepage-Relations/*
+!/work/Homepage-Relations/plans.json
+.DS_Store

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Lexicon</title>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/project-cover.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/project-detail-pages.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <script src="assets/scripts/site-navigation.js?v=nav-slow1"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <script defer src="assets/scripts/project-video.js"></script>
+  <script defer src="assets/scripts/site-footer.js"></script>
+  <script defer src="assets/scripts/site-header.js?v=about1"></script>
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <style>
+    .cover-media { width: min(100%, 860px); }
+    .cover-media img { border: 1px solid #dfdfdf; }
+    .cover-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .cover-actions a {
+      min-width: 104px;
+      padding: 9px 20px;
+      border: 1px solid #171717;
+      border-radius: 30px;
+      color: #171717;
+      font: 500 12px/16px Geist, sans-serif;
+      text-decoration: none;
+    }
+    .cover-actions .access { color: white; background: #171717; }
+    .cover-actions a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+    .project-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(28px, 4vw, 52px);
+      width: var(--project-column);
+      margin: clamp(40px, 5vw, 72px) auto clamp(64px, 8vw, 112px);
+    }
+    .project-body video, .project-body img { display: block; width: 100%; height: auto; }
+    .project-body h2 {
+      margin-bottom: clamp(28px, 4vw, 36px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid #a6a6a6;
+      font: var(--chapter-heading);
+      scroll-margin-top: calc(var(--site-header-height) + 20px);
+    }
+    .project-body p {
+      max-width: var(--reading-width);
+      font: var(--reading-copy);
+    }
+    .project-body p + p { margin-top: 1em; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="cover project-cover">
+      <div class="cover-heading">
+        <h1>Form Lexicon</h1>
+        <p class="subtitle">From Adjectives to Products</p>
+      </div>
+      <dl class="details project-meta">
+        <div><dt>Keywords</dt><dd>Computational Design / Shape Perception / Parametric Modeling / Product Design</dd></div>
+        <div><dt>Tools</dt><dd>Rhino / Grasshopper / JavaScript / Python</dd></div>
+        <div><dt>Time</dt><dd>Fall 2026</dd></div>
+        <div><dt>For</dt><dd>GSD course</dd></div>
+      </dl>
+      <div class="cover-media">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/form-lexicon/cover-still.webp">
+          <img src="assets/form-lexicon/cover.gif" width="1152" height="648" alt="Editing a mouse description changes the 3D shell from a rounded dome to a low, flat profile.">
+        </picture>
+        <nav class="cover-actions" aria-label="Project links">
+          <a href="https://github.com/shh214/form-lexicon">Code</a>
+          <a class="access" href="https://shh214.github.io/form-lexicon/">Access</a>
+        </nav>
+      </div>
+    </header>
+    <div class="project-body">
+      <section aria-labelledby="background">
+        <h2 id="background">Background</h2>
+        <p>Form Lexicon grew out of a study of how people connect shapes with words and feelings. A rounded contour might feel inviting, while a sharp angle might suggest precision or tension. For product designers and engineers, these associations help explain how changing the shape of a familiar object can change the impression it makes on a user.</p>
+        <p>The demo explores how a desired impression might guide early design iterations. Designers can choose an adjective, blend two with a slider, or type a short description to explore variations on the same mouse. “Cloudy” raises the back into rounded folds, while “Mathematical” breaks the shell into flat, angular faces.</p>
+      </section>
+      <video id="project-video" controls playsinline preload="metadata" width="1920" height="1080"
+        poster="assets/form-lexicon/demo-poster.jpg" aria-label="From Adjectives to Products, full demonstration">
+        <source src="assets/form-lexicon/demo.mp4" type="video/mp4">
+        <a href="assets/form-lexicon/demo.mp4">Watch the demonstration</a>
+      </video>
+      <figure>
+        <img src="assets/form-lexicon/mouse-forms.webp" width="3242" height="2126" loading="lazy"
+          alt="The neutral mouse and all 22 adjective presets, arranged from rounded to angular shells on a bright yellow background.">
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

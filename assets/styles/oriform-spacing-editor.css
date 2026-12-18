@@ -1,0 +1,29 @@
+.spacing-guides {
+  position: absolute; inset: 0 0 auto; z-index: 5;
+  pointer-events: none; font: 12px Geist, system-ui, sans-serif;
+}
+.spacing-line {
+  position: absolute; left: max(8px, calc(50% - 430px)); right: max(8px, calc(50% - 430px));
+  border-top: 1px dashed #58a7e29c;
+}
+.spacing-handle {
+  position: absolute; left: 0; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 3px; padding: 2px 5px;
+  height: 28px; border: 1px solid #8fbad4; border-radius: 5px;
+  background: #f2faff; color: #194263; pointer-events: auto;
+}
+.spacing-handle button, .spacing-tools button {
+  color: inherit; font: inherit; padding: 3px; background: transparent;
+}
+.spacing-handle button:first-child { touch-action: none; cursor: ns-resize; user-select: none; }
+.spacing-handle input {
+  width: 52px; border: 0; border-bottom: 1px solid #8fbad4;
+  font: inherit; text-align: right; background: white; color: inherit;
+}
+.spacing-tools {
+  position: fixed; z-index: 6; top: 8px; right: 8px; display: flex;
+  border: 1px solid #aaa; border-radius: 5px; background: white; color: #222;
+  font: 12px Geist, system-ui, sans-serif;
+}
+.spacing-tools button { padding: 7px 10px; }
+.spacing-tools button + button { border-left: 1px solid #ccc; }

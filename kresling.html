@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kresling</title>
+<style>
+* { box-sizing: border-box; }
+html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font: 14px Geist, Arial, sans-serif; color: #232424; background: #f4f4f2; }
+main { position: relative; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+canvas:focus-visible { outline: 2px solid #666; outline-offset: -3px; }
+aside {
+  position: absolute; top: 28px; right: 28px; width: 228px;
+  background: #fff; border: 1px solid #c9cbc8; border-radius: 5px;
+  box-shadow: 0 2px 8px #20202008; overflow: auto; max-height: calc(100% - 56px);
+}
+section { padding: 16px 17px 17px; }
+section + section { border-top: 1px solid #dedfdc; }
+[hidden] { display: none; }
+h2, label { margin: 0 0 9px; color: #50524f; font-size: 12px; font-weight: 500; display: block; }
+section > h2 { font-size: 24px; line-height: 1.15; font-weight: 700; color: #232424; }
+.view-controls { display: grid; gap: 12px; }
+.reset-section button { width: 100%; }
+.parameter { margin-top: 17px; }
+.row { display: flex; gap: 4px; }
+button {
+  flex: 1; height: 34px; border: 1px solid #d5d7d3; border-radius: 3px;
+  background: #fff; color: #343634; font: 500 13px Geist, Arial, sans-serif; cursor: pointer;
+}
+button:hover { border-color: #757773; }
+button[aria-pressed=true] { background: #292b29; color: #fff; border-color: #292b29; }
+button:focus-visible, input:focus-visible { outline: 2px solid #555; outline-offset: 2px; }
+.track-row, .readout { display: flex; align-items: center; justify-content: space-between; }
+.track-row { margin-bottom: 20px; }
+.track-row h2, .readout label { margin: 0; }
+.track-row button { position: relative; flex: none; width: 32px; height: 19px; border-radius: 20px; }
+.track-row button::after {
+  content: ''; position: absolute; left: 3px; top: 3px; width: 11px; height: 11px;
+  border-radius: 50%; background: #777;
+}
+.track-row button[aria-pressed=true]::after { left: 16px; background: white; }
+output { font: 11px ui-monospace, monospace; color: #3d3f3d; }
+input {
+  width: 100%; height: 16px; margin: 6px 0 0; appearance: none; cursor: pointer;
+  background: linear-gradient(to right, #343634 var(--at), #dadcd8 var(--at)) center / 100% 3px no-repeat;
+}
+input::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #292b29; }
+input::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: #292b29; }
+@media (max-width: 649px) {
+  aside { top: 12px; left: 12px; right: 12px; width: auto; display: grid; grid-template-columns: 1fr 1.25fr; max-height: calc(100% - 24px); }
+  section + section { border-top: 0; border-left: 1px solid #dedfdc; }
+  .view-controls, .reset-section { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #dedfdc; }
+  .view-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .parameter { margin-top: 8px; }
+  section { padding: 10px 12px; }
+  .track-row { margin-bottom: 12px; }
+  button { height: 30px; }
+}
+html:has(.site-footer), body:has(.site-footer) { overflow-y: auto; height: auto; }
+body:has(.site-footer) main { height: 100vh; height: 100dvh; }
+</style>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <script defer src="assets/scripts/site-footer.js?v=home-links"></script>
+  <script src="assets/scripts/site-navigation.js?v=nav-slow1"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <script defer src="assets/scripts/site-header.js?v=about1"></script>
+</head>
+<body data-embedded-tool><main>
+  <canvas tabindex="0" aria-label="Kresling structure. Arrow keys select a location. Enter adds a module."></canvas>
+  <aside aria-label="Kresling controls">
+    <section>
+      <h2>Scene</h2>
+      <div class="row"><button data-cmd="Plane">Plane</button><button data-cmd="Pipe">Pipe</button></div>
+    </section>
+    <section id="plane-controls">
+      <h2>Motion</h2>
+      <div class="row"><button data-cmd="Cursor">Cursor</button><button data-cmd="Wave">Wave</button></div>
+      <div class="parameter" id="radius-control">
+        <div class="readout"><label for="radius">Influence radius</label><output for="radius"></output></div>
+        <input id="radius" type="range" min="0.5" max="4" step="0.1" value="1.1">
+      </div>
+      <div class="parameter" id="wavelength-control" hidden>
+        <div class="readout"><label for="wavelength">Wavelength</label><output for="wavelength"></output></div>
+        <input id="wavelength" type="range" min="2" max="9" step="0.1" value="3">
+      </div>
+    </section>
+    <section id="pipe-controls" hidden>
+      <h2>Motion</h2>
+      <div class="track-row"><span>Cursor</span><button data-cmd="track" aria-label="Cursor"></button></div>
+      <div class="readout"><label for="extension">Extension</label><output for="extension"></output></div>
+      <input id="extension" type="range" min="0" max="100" value="65">
+    </section>
+    <section class="view-controls" aria-label="View controls">
+      <div>
+        <div class="readout"><label for="yaw">Rotation</label><output for="yaw"></output></div>
+        <input id="yaw" type="range" min="-180" max="180" value="28">
+      </div>
+      <div>
+        <div class="readout"><label for="zoom">Zoom</label><output for="zoom"></output></div>
+        <input id="zoom" type="range" min="35" max="350" value="100">
+      </div>
+    </section>
+    <section class="reset-section">
+      <button id="reset-modules" title="Restore the initial modules in this scene">Reset</button>
+    </section>
+  </aside>
+</main><script>
+const cellSpacing = 1.99;
+const radians = Math.PI / 180;
+const elevation = 34 * radians;
+const initialView = { yaw: 28 * radians, zoom: 1 };
+const initialPipeCount = 4;
+
+function createGeometry(){
+  const TAU = 2 * Math.PI;
+  const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
+  const minus=(a,b)=>a.map((v,i)=>v-b[i]);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const key=(q,r)=>q+','+r;
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const dirs=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+  function foldTwist(h,maxHeight,radius){
+    const sector=TAU/6,openAngle=.06;
+    const diagonalSq=maxHeight*maxHeight+2*radius*radius*(1-Math.cos(sector+openAngle));
+    return Math.acos(clamp(1-(diagonalSq-h*h)/(2*radius*radius),-1,1))-sector;
+  }
+  function initial(){
+    const cells=[];
+    for (let column = 0; column < 4; column++) {
+      for (let row = 0; row < 4; row++) {
+        cells.push([column, row - Math.floor(column / 2)]);
+      }
+    }
+    return cells;
+  }
+  function make(opts){
+    const {width:w,height:h,scene,cells,count,amount,bend,view}=opts;
+    const C = Math.cos(view.yaw), S = Math.sin(view.yaw);
+    const E = Math.sin(elevation), F = Math.cos(elevation);
+    const camera = [S*F, C*F, E];
+    const plane=scene==='Plane', mobile=w<650;
+    const avail=mobile?w:w-Math.min(300,w*.24);
+    const position=([q,r])=>[1.72*q,cellSpacing*(r+q*.5)];
+    const coords=cells.map(position);
+    // Fit at the starting angle so orbiting does not change magnification.
+    const cx = Math.cos(initialView.yaw), sy = Math.sin(initialView.yaw);
+    const ext = coords.map(([x,y]) => [cx*x-sy*y, sy*x+cx*y]);
+    const limits = [0,1].map(i => [Math.min(...ext.map(p=>p[i])), Math.max(...ext.map(p=>p[i]))]);
+    const mid = limits.map(([low,high]) => (low+high)/2);
+    const pivotX = plane ? cx*mid[0]+sy*mid[1] : 0;
+    const pivotY = plane ? -sy*mid[0]+cx*mid[1] : 0;
+    const pivotZ = plane ? .7 : initialPipeCount*.73;
+    const fit = plane
+      ? Math.min(avail*.81/(limits[0][1]-limits[0][0]+2.4), h*(mobile?.47:.73)/(.558*(limits[1][1]-limits[1][0])+2.6))
+      : Math.min(avail*.16,(mobile?h*.49:h*.72)/(initialPipeCount*1.76+1.40));
+    const scale = fit * view.zoom;
+    const ox = avail*(mobile?.5:.53) - scale*(C*pivotX-S*pivotY);
+    const oy = h*(mobile?.65:.55) - scale*(E*(S*pivotX+C*pivotY)-F*pivotZ);
+    const project=([x,y,z])=>[ox+scale*(C*x-S*y),oy+scale*(E*(S*x+C*y)-F*z)];
+    const unproject=([px,py])=>{const a=(px-ox)/scale,b=(py-oy)/(scale*E);return [C*a+S*b,-S*a+C*b]};
+    const faces=[],shadows=[],slots=[];
+    const makeFace=(tag,pts,fill,stroke,width=.75,order=0)=>{
+      faces.push({tag,pts:pts.map(project),fill,stroke,width,depth:pts.reduce((a,v)=>a+dot(camera,v),0)/pts.length+order});
+    };
+    function ring(center,r,spin,beta=0,dir=0,n=6){
+      const ux=Math.cos(dir),uy=Math.sin(dir),cb=Math.cos(beta),sb=Math.sin(beta);
+      return Array.from({length:n},(_,i)=>{
+        const t=spin+TAU*i/n,dx=r*Math.cos(t),dy=r*Math.sin(t),along=ux*dx+uy*dy;
+        return [center[0]+dx+(cb-1)*along*ux,center[1]+dy+(cb-1)*along*uy,center[2]-sb*along];
+      });
+    }
+    function facets(tag, lo, hi, band, handedness = 1) {
+      for (let i = 0; i < 6; i++) {
+        const j = (i + 1) % 6;
+        const corners = [lo[i], lo[j], hi[j], hi[i]];
+        const indices = band ? [[0,1,2,3]] : handedness > 0 ? [[0,1,2],[0,2,3]] : [[0,1,3],[1,2,3]];
+        for (const [index, triangle] of indices.entries()) {
+          const points = triangle.map(k => corners[k]);
+          const normal = cross(minus(points[1], points[0]), minus(points[2], points[0]));
+          const length = Math.hypot(...normal);
+          if (!length || dot(normal, camera) <= 0) continue;
+          const light = clamp(.5 + .5 * dot(normal, [-.58, -.12, .80]) / length, 0, 1);
+          const gray = Math.round((band ? 238 : 228) + (band ? 14 : 26) * light);
+          makeFace(tag + (band ? ' rim ' : ' fold ') + i + '-' + index, points,
+            'rgb(' + [gray, gray, gray].join(',') + ')', band ? '#666866' : '#666766', band ? .85 : .76);
+        }
+      }
+    }
+    function cap(tag,upper,marker,visible){
+      if(!visible)return;
+      makeFace(tag+' cap',upper,'#ffffff','#525452',1.05,.025);
+      // Split the cap into the surrounding face plus an inset in consistent painter order.
+      faces[faces.length-1].inset=marker.map(project);
+    }
+    function shadow(x,y,r){
+      shadows.push(ring([x+.10,y+.13,0],r,0).map(project));
+    }
+    if(plane){
+      const occupied=new Set(cells.map(([q,r])=>key(q,r))),free=new Map();
+      cells.forEach(([q,r],i)=>{
+        for(const [dq,dr] of dirs){const a=q+dq,b=r+dr;if(!occupied.has(key(a,b)))free.set(key(a,b),[a,b])}
+        const [x,y]=coords[i],tag='Cell '+key(q,r);
+        const u = opts.heights[i];
+        const height = .37 + .92 * u;
+        const twist = foldTwist(height, 1.29, .98);
+        const makeRing = (z, spin) => ring([x,y,z], .98, spin);
+        const foot = makeRing(0, 0), lower = makeRing(.045, 0);
+        const waist = makeRing(.045 + height, twist);
+        const upperZ = .045 + 2 * height;
+        const upper = makeRing(upperZ, 0), lid = makeRing(upperZ + .045, 0);
+        shadow(x,y,1.01);
+        facets(tag + ' foot', foot, lower, true);
+        facets(tag + ' lower', lower, waist, false, 1);
+        facets(tag + ' upper', waist, upper, false, -1);
+        facets(tag + ' lid', upper, lid, true);
+        cap(tag, lid, ring([x,y,upperZ + .045], .39, Math.PI / 4, 0, 0, 4), true);
+      });
+      for(const cell of free.values()){
+        const [x,y]=position(cell);
+        slots.push({cell,center:project([x,y,.025]),pts:ring([x,y,.025],.98,0).map(project)});
+      }
+    }else{
+      const [bx,by]=bend,mag=clamp(Math.hypot(bx,by),0,1),dir=Math.atan2(by,bx);
+      const totalBend = mag * Math.min(1.13, count * .18 + amount * .44);
+      const layers = count * 2;
+      const step = totalBend / layers;
+      const height = (.62 + 1.1 * amount) / 2;
+      const twist = foldTwist(height, .86, 1);
+      const axis = angle => [Math.cos(dir) * Math.sin(angle), Math.sin(dir) * Math.sin(angle), Math.cos(angle)];
+      const shifted = (point, unit, distance) => point.map((v, k) => v + unit[k] * distance);
+      let origin = [0, 0, .05];
+      let lo = ring(origin, 1, 0);
+      facets('Foot', ring([0,0,0],1,0), lo, true);
+      shadow(0, 0, 1.02);
+      for (let layer = 0; layer < layers; layer++) {
+        const upperHalf = layer % 2 === 1;
+        const tilt = (layer + 1) * step;
+        const spin = upperHalf ? 0 : twist;
+        const end = shifted(origin, axis(tilt - step / 2), height);
+        const hi = ring(end, 1, spin, tilt, dir);
+        const tag = 'Module ' + (Math.floor(layer / 2) + 1);
+        facets(tag + (upperHalf ? ' upper' : ' lower'), lo, hi, false, upperHalf ? -1 : 1);
+        origin = upperHalf ? shifted(end, axis(tilt), .055) : end;
+        lo = upperHalf ? ring(origin, 1, spin, tilt, dir) : hi;
+        if (upperHalf) facets(tag + ' collar', hi, lo, true);
+        if (layer === layers - 1) {
+          cap(tag, lo, ring(origin,.39,spin+Math.PI/4,tilt,dir,4), dot(camera,axis(tilt)) > 0);
+          slots.push({center: project(origin), pts: lo.map(project)});
+        }
+      }
+    }
+    faces.sort((a,b)=>a.depth-b.depth);
+    return {faces,shadows,slots,unproject,project,C,S};
+  }
+  return {make,initial,clamp};
+}
+function mountSimulator(){
+const geom=createGeometry(),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const buttons = Array.from(document.querySelectorAll('[data-cmd]'));
+const sliders = Array.from(document.querySelectorAll('input[type="range"]'));
+const pipePanel = document.querySelector('#pipe-controls'), planePanel = document.querySelector('#plane-controls');
+const state={scene:'Plane',cells:geom.initial(),count:initialPipeCount,mode:'Cursor',tracking:true,amount:.65,bend:[0,0],phase:0,heights:[],radius:1.1,wavelength:3};
+const views = { Plane: {...initialView}, Pipe: {...initialView} };
+let press = null;
+let pointer=null,lastDraw=null,hover=null,frozenTip=null,keyboardSlot=-1,previous=0,extension=state.amount;
+function polygon(points,fill,stroke,width=1){
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function inside([x,y],pts){let hit=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [a,b]=pts[i],[c,d]=pts[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit}return hit}
+function selection(s,p){
+ if(!p)return null;
+ return s.slots.find(slot=>inside(p,slot.pts))??null;
+}
+function render(time){
+ const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineJoin='round';
+ const dt=Math.min(.06,Math.max(0,(time-previous)/1000));previous=time;
+ const smooth=1-Math.exp(-dt*8);
+ const plane=state.scene==='Plane';
+ if(plane&&state.mode==='Wave')state.phase+=dt*1.8;
+ if(plane){
+   const focus=lastDraw&&pointer?lastDraw.unproject(pointer):null;
+   state.heights=state.cells.map((p,i)=>{
+     const x=1.72*p[0],y=cellSpacing*(p[1]+p[0]*.5);
+     const distance = focus ? Math.hypot(x-focus[0], y-focus[1]) : Infinity;
+     const wavePhase = 2*Math.PI*(.889*x-.458*y)/(cellSpacing*state.wavelength) - state.phase;
+     const target = state.mode === 'Wave'
+       ? .5 + .45*Math.sin(wavePhase)
+       : .18 + .77*Math.exp(-((distance/(cellSpacing*state.radius))**2));
+     return (state.heights[i]??target)+smooth*(target-(state.heights[i]??target));
+   });
+ }else{
+   extension+=(state.amount-extension)*smooth;
+   if(!frozenTip){
+     let dx=0,dy=0;
+     if(state.tracking&&pointer&&lastDraw){
+       const tip = lastDraw.project([0,0,.05+state.count*(.675+1.1*extension)]);
+       const a=(pointer[0]-tip[0])/(w*.22), b=(pointer[1]-tip[1])/(h*.26);
+       const norm=Math.max(1,Math.hypot(a,b));dx=(lastDraw.C*a+lastDraw.S*b)/norm;dy=(-lastDraw.S*a+lastDraw.C*b)/norm;
+     }
+     state.bend=state.bend.map((v,i)=>v+smooth*((i?dy:dx)-v));
+   }
+ }
+ const s=geom.make({...state,amount:extension,width:w,height:h,view:views[state.scene]});
+ hover=keyboardSlot>=0?s.slots[keyboardSlot%s.slots.length]:selection(s,pointer);
+ if(!plane&&pointer&&hover)frozenTip=hover;else if(!plane)frozenTip=null;
+ canvas.style.cursor=hover?'pointer':'default';
+ ctx.fillStyle='#f4f4f2';ctx.fillRect(0,0,w,h);
+ for(const sh of s.shadows)polygon(sh,'rgba(39,40,39,.08)');
+ if(hover&&plane)polygon(hover.pts,'rgba(40,42,40,.07)','#515351',1.5);
+ for(const f of s.faces){
+   polygon(f.pts,f.fill,f.stroke,f.width);if(f.inset)polygon(f.inset,'#fafafa','#a1a3a1',.72);
+ }
+ if(hover){
+   if(!plane)polygon(hover.pts,'rgba(40,42,40,.07)','#515351',1.5);
+   const [x,y]=hover.center;
+   ctx.lineCap='square';for(const [ink,weight] of [['#ffffff',4.5],['#292b29',2.3]]){
+    ctx.strokeStyle=ink;ctx.lineWidth=weight;ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(x+8,y);ctx.moveTo(x,y-8);ctx.lineTo(x,y+8);ctx.stroke();
+   }
+ }
+ lastDraw=s;requestAnimationFrame(render);
+}
+function resetAim(){hover=null;frozenTip=null;pointer=null;keyboardSlot=-1}
+function controls(){
+ planePanel.hidden=state.scene!=='Plane';pipePanel.hidden=state.scene!=='Pipe';
+ for(const b of buttons){const cmd=b.dataset.cmd;b.setAttribute('aria-pressed',String(Boolean(cmd===state.scene||(state.scene==='Plane'&&b.closest('#plane-controls')&&cmd===state.mode)||(state.scene==='Pipe'&&cmd==='track'&&state.tracking))))}
+ document.querySelector('#radius-control').hidden=state.mode!=='Cursor';
+ document.querySelector('#wavelength-control').hidden=state.mode!=='Wave';
+ for (const input of sliders) {
+   const view = views[state.scene];
+   const angle = input.id === 'yaw';
+   if (angle) input.value = Math.round(view.yaw / radians);
+   if (input.id === 'zoom') input.value = Math.round(view.zoom * 100);
+   const v = Number(input.value);
+   let display = v.toFixed(1) + (v === 1 ? ' cell' : ' cells');
+   if (angle) display = v + '°';
+   if (input.id === 'extension' || input.id === 'zoom') display = v + '%';
+   input.setAttribute('aria-valuetext',display);
+   document.querySelector('output[for="'+input.id+'"]').value=display;
+   input.style.setProperty('--at',100*(v-Number(input.min))/(Number(input.max)-Number(input.min))+'%');
+ }
+}
+buttons.forEach(b=>b.onclick=()=>{
+ const cmd=b.dataset.cmd;
+ if(cmd==='Pipe'||cmd==='Plane'){state.scene=cmd;lastDraw=null}
+ else if(cmd==='track')state.tracking=!state.tracking;
+ else state.mode=cmd;
+ resetAim();controls();
+});
+for (const input of sliders) {
+  input.oninput = () => {
+    const v = Number(input.value);
+    const view = views[state.scene];
+    switch (input.id) {
+      case 'yaw': view.yaw = v * radians; break;
+      case 'zoom': view.zoom = v / 100; break;
+      case 'extension': state.amount = v / 100; break;
+      default: state[input.id] = v;
+    }
+    controls();
+  };
+}
+function localPos(e){const rect=canvas.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top]}
+document.querySelector('#reset-modules').onclick = () => {
+  if (state.scene === 'Plane') {
+    state.cells = geom.initial();
+    state.heights = [];
+  } else {
+    state.count = initialPipeCount;
+    state.bend = [0, 0];
+  }
+  press = null;
+  resetAim();
+  lastDraw = null;
+};
+function aim(at) {
+  pointer=at; keyboardSlot=-1;
+  if (state.scene==='Pipe' && lastDraw) frozenTip=selection(lastDraw,at);
+}
+canvas.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) { press = null; return; }
+  const at = localPos(e);
+  press = { id: e.pointerId, at };
+  aim(at);
+};
+canvas.onpointermove = e => {
+  if (!e.isPrimary) return;
+  const at = localPos(e);
+  if (press && Math.hypot(at[0]-press.at[0], at[1]-press.at[1]) > 5) press = null;
+  aim(at);
+};
+canvas.onpointerup = e => {
+  const at = localPos(e);
+  if (press?.id === e.pointerId && lastDraw && Math.hypot(at[0]-press.at[0], at[1]-press.at[1]) <= 5) {
+    add(selection(lastDraw, at));
+  }
+  press = null;
+  if (e.pointerType === 'touch') resetAim();
+};
+canvas.onpointercancel = canvas.onpointerleave = () => { press = null; resetAim(); };
+function add(slot){
+ if(!slot)return;
+ if(state.scene==='Plane'){if(!state.cells.some(p=>String(p)===String(slot.cell)))state.cells.push(slot.cell)}
+ else state.count++;
+ resetAim();lastDraw=null;
+}
+
+canvas.onkeydown=e=>{
+ if(!lastDraw)return;
+ if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+  e.preventDefault();const n=lastDraw.slots.length,dir=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;
+  keyboardSlot=(keyboardSlot+dir+n)%n;pointer=null;
+ }else if(e.key==='Enter'||e.key===' '){e.preventDefault();add(hover)}
+};
+canvas.onblur=resetAim;controls();requestAnimationFrame(render);
+}
+mountSimulator();
+</script></body></html>

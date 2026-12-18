@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Visual Atlas of Fireworks.</title>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <link rel="stylesheet" href="assets/styles/project-cover.css?v=layout-20261218">
+  <link rel="stylesheet" href="assets/styles/fireworks.css?v=layout-20261218">
+  <script defer src="assets/scripts/project-video.js"></script>
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <script defer src="assets/scripts/site-footer.js?v=home-links"></script>
+  <script src="assets/scripts/site-navigation.js?v=nav-slow1"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <script defer src="assets/scripts/site-header.js?v=about1"></script>
+</head>
+<body data-dark-cover class="dark">
+  <main>
+    <header class="project-cover">
+      <h1>A Visual Atlas of Fireworks.</h1>
+      <p class="subtitle">Independence Day through 2,965 photographs, 2004–2026</p>
+      <dl class="project-meta">
+        <div><dt>Keywords</dt><dd>Photography, Data Visualization</dd></div>
+        <div><dt>Tools</dt><dd>Python, JavaScript, GSAP</dd></div>
+        <div><dt>Time</dt><dd>2026</dd></div>
+        <div><dt>For</dt><dd>Harvard GSD Class</dd></div>
+      </dl>
+      <nav class="cover-actions" aria-label="Project links">
+        <a href="https://github.com/shh214/fireworks-atlas">Code</a>
+        <a class="access" href="https://shh214.github.io/fireworks-atlas/">Access</a>
+        <a href="#project-video">Video</a>
+      </nav>
+      <video id="project-video" poster="assets/fireworks/video-cover.png" class="video-slot" aria-label="A Visual Atlas of Fireworks" controls playsinline preload="metadata" width="1280" height="720" src="assets/fireworks/fireworks-edited.mp4"></video>
+    </header>
+    <div class="project-body">
+      <section>
+        <h2>The Collection</h2>
+        <p>The atlas brings together Independence Day fireworks photographed across 9 cities of the United States. Rotate the globe to explore the collection, or select a photograph to see its photographer, capture date, and colors.</p>
+        <img src="assets/fireworks/collection.gif" width="960" height="640" alt="Animated tour of the fireworks photo collection and individual photo records.">
+      </section>
+      <section>
+        <h2>Diagrammatic Fireworks</h2>
+        <p>Each dot represents a photograph. The columns group photographs by city, and the rows show the dominant firework color in each image.</p>
+        <img src="assets/fireworks/colors-by-city.png" width="2124" height="1816" alt="Nine city columns show photographs grouped by seven dominant firework colors, from red to white or gray.">
+      </section>
+      <section>
+        <h2>Fireworks by the Water</h2>
+        <p>Each outline follows a waterway near an Independence Day fireworks display. The nine maps place the colored dots in the surrounding street grid so the waterfronts can be compared at a glance.</p>
+        <img class="waterfronts" src="assets/fireworks/nine-waterfronts.png" width="3806" height="2365" alt="Nine city maps with colored dots tracing the waterfronts near their fireworks displays.">
+        <p>In Boston, the marked viewing locations sit on either side of the Charles River. Here, hovering over the Beacon Street rooftop reveals photographs linked to that viewpoint. Dotted lines connect the location to the corresponding photographs in the river diagram.</p>
+        <img class="boston" src="assets/fireworks/boston-viewpoints.png" width="3806" height="2365" alt="Charles River map with dotted lines linking the Beacon Street rooftop viewpoint to fireworks photographs.">
+      </section>
+      <section class="sources">
+        <h2>Data Sources</h2>
+        <p>The photographs come from Flickr. Each record links to the original photograph and credits its photographer. For each image, the atlas groups pixels from the fireworks into seven color families.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

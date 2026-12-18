@@ -1,0 +1,55 @@
+@font-face {
+  font-family: Actor;
+  src: url(../fonts/actor.ttf) format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url(../fonts/ibmplexmono.ttf) format('truetype');
+  font-display: swap;
+}
+
+body { color: #0f0f0f; }
+figure { margin: 0; }
+.project-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-top: 90px;
+}
+h1 { line-height: 1.2; }
+.subtitle { margin-top: 12px; line-height: 28px; }
+dl { margin: 48px auto 109px; }
+video, figure[data-inspect] > svg { display: block; width: 100%; height: auto; }
+#project-video { max-width: 783px; margin-inline: auto; background: #161616; }
+.content { margin: 0 auto 125px; }
+.chapter { margin-top: clamp(60px, 7.52vw, 104px); }
+.chapter h2 { line-height: 46px; margin-bottom: 28px; padding-bottom: 15px; border-color: #808080; }
+.chapter-intro { max-width: 486px; font: var(--chapter-copy); margin-bottom: 28px; }
+.mechanism { font: 15.601px Actor, sans-serif; }
+.effector { font: 9.661px 'IBM Plex Mono', monospace; fill: #0f0f0f; }
+.display > img { aspect-ratio: 783 / 334.927; object-fit: cover; object-position: 50% 45.35%; }
+.views {
+  display: grid;
+  grid-template-columns: 406.146fr 364.176fr;
+  gap: 1.619%;
+  margin-top: 6.18%;
+  aspect-ratio: 783 / 221.653;
+}
+.views > div { position: relative; overflow: hidden; }
+.views img { position: absolute; top: 0; }
+.views > :first-child img { width: 108.51%; left: -5.396%; }
+.views > :last-child img { width: 108.25%; left: -3.11%; }
+.gallery { margin-top: 156px; }
+.gallery h2 { line-height: 1.5; }
+.more { background: rgb(0 0 0 / 55%); }
+@media (max-width: 700px) {
+  .project-cover { padding-block: 56px; }
+  h1 { line-height: 1.25; }
+  .subtitle { margin-top: 8px; line-height: 1.4; }
+  dl { margin: 30px auto 48px; }
+  .content { margin-bottom: 64px; }
+  .chapter, .gallery { margin-top: 60px; }
+  .chapter h2, .chapter-intro { margin-bottom: 22px; }
+  .gallery h2 { line-height: 1.22; }
+}

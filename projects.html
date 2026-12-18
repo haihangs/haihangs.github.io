@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Projects — Haihang Sun</title>
+  <link rel="stylesheet" href="assets/styles/fonts.css?v=layout-20261218">
+  <script src="assets/scripts/site-navigation.js?v=project-detail" data-ready="directory-ready"></script>
+  <link rel="stylesheet" href="assets/styles/site-header.css?v=edges-32-20">
+  <link rel="stylesheet" href="assets/styles/site-footer.css?v=bottom-10">
+  <link rel="stylesheet" href="assets/styles/site-cursor.css">
+  <link rel="stylesheet" href="assets/styles/projects.css?v=layout-20261218">
+  <script defer src="assets/scripts/site-cursor.js"></script>
+  <script defer src="assets/scripts/site-footer.js"></script>
+  <script type="module" src="assets/scripts/projects.js?v=template-base"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-header__name" href="homepage.html">HAIHANG SUN</a>
+    <nav class="site-header__items" aria-label="Main navigation">
+      <a href="projects.html" aria-current="page">PROJECTS</a>
+      <a href="about.html">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+  <main>
+    <h1>All</h1>
+    <div class="controls">
+      <div class="options" role="group" aria-label="Filter projects">
+        <button id="filter-toggle" aria-expanded="true" aria-controls="filter-choices">FILTER</button>
+        <div id="filter-choices">
+          <button data-filter="All" aria-pressed="true">All</button>
+          <button data-filter="Interaction" aria-pressed="false">Interaction</button>
+          <button data-filter="Engineering" aria-pressed="false">Engineering</button>
+          <button data-filter="Spatial" aria-pressed="false">Spatial</button>
+        </div>
+      </div>
+      <div class="options" role="group" aria-label="View as">
+        <span>VIEW AS</span>
+        <button data-view="grid" aria-pressed="true">Grid</button>
+        <button data-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+    <div id="directory" data-layout="grid"></div>
+    <template id="project-card">
+      <article class="project">
+        <a class="image-link" data-project-detail><picture><source media="(prefers-reduced-motion: reduce)"><img alt=""></picture></a>
+        <div class="caption">
+          <span class="year"></span>
+          <h2><a class="title" data-project-detail></a></h2>
+          <p class="subtitle"></p>
+          <p class="keywords"></p>
+        </div>
+      </article>
+    </template>
+  </main>
+</body>
+</html>

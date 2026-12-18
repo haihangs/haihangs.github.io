@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #1e1e1e;
+  background: white;
+  font-family: Geist, Arial, sans-serif;
+}
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+.project-cover {
+  padding: clamp(72px, 7vw, 90px) 20px 0;
+  text-align: center;
+  font-family: Geist, sans-serif;
+}
+h1 {
+  max-width: 1183px;
+  margin-inline: auto;
+  font: 700 min(var(--cover-title-size), 60px)/1.217 Poppins, sans-serif;
+  color: #111;
+}
+.subtitle { margin-top: 22px; font-size: 20.32px; line-height: 28px; font-weight: 600; }
+dl { margin: 60px auto 0; }
+.project-meta dd { color: #444; }
+.cover-actions {
+  max-width: 412px;
+  margin: 60px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cover-actions > * {
+  flex: 0 1 104px;
+  padding: 7px 0 8px;
+  border: 1px solid #969696;
+  border-radius: 17px;
+  background: white;
+  color: #121212;
+  font: 500 12px/14px Geist, sans-serif;
+  text-decoration: none;
+}
+.cover-actions .video-link { color: #fff; background: #111; border-color: #111; }
+.cover-actions a:hover { text-decoration: underline; }
+.cover-actions :disabled { color: #666; cursor: default; }
+:focus-visible { outline: 2px solid #333; outline-offset: 3px; }
+.chapter {
+  width: var(--project-column);
+  margin-inline: auto;
+  padding: 62px 0 40px;
+  container-type: inline-size;
+}
+h2 { padding-bottom: 15px; border-bottom: 1px solid #555; font: var(--chapter-heading); }
+h2 + * { margin-top: 28px; }
+h3 { font-size: 20px; line-height: 1.35; }
+.chapter p { max-width: 540px; font: var(--chapter-copy); }
+.chapter.reading p { max-width: var(--reading-width); font: var(--reading-copy); }
+h3 + p { margin-top: 10px; }
+p + p { margin-top: 18px; }
+p + :is(.table-scroll, figure, .workflow) { margin-top: 36px; }
+:is(figure, .table-scroll) + h3 { margin-top: 80px; }
+:is(figure, .table-scroll) + p { margin-top: 48px; }
+:is(figure, .workflow) + figure { margin-top: 64px; }
+figure img { display: block; width: 100%; height: auto; }
+.projection { max-width: 650px; margin-inline: auto; }
+.site-pair { display: grid; grid-template-columns: 278fr 489fr; gap: 16px; align-items: center; }
+#project-video {
+  /* The fragment target starts half the remaining viewport height below the top. */
+  --half-player-height: min(28.18vw - 11.27px, 220.7px, 42.5dvh);
+  display: block;
+  width: min(100%, 783px, 150.83dvh);
+  height: auto;
+  aspect-ratio: 1920 / 1082;
+  margin: 48px auto 0;
+  scroll-margin-block-start: calc(50dvh - var(--half-player-height));
+  background: #111;
+}
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; line-height: 17px; }
+caption { margin-bottom: 10px; font-weight: 700; text-align: left; }
+td, th { padding: 7px 8px; border-bottom: 1px solid #d6d6d6; vertical-align: top; }
+th { background: #f0f0f0; }
+.total { font-weight: 700; }
+.workflow {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 15px;
+}
+.workflow li { counter-increment: step; background: #f6f6f6; min-height: 80px; padding: 11px 12px; }
+.workflow strong { display: block; font-size: 13px; line-height: 18px; }
+.workflow strong::before { content: counter(step) ". "; }
+.workflow span { display: block; margin-top: 6px; font-size: 12px; line-height: 17px; }
+@media (max-width: 700px) {
+  .project-cover { padding: 56px 20px 0; }
+  dl { margin-top: 35px; }
+  .cover-actions { margin-top: 36px; }
+  .subtitle { margin-top: 16px; font-size: 14px; line-height: 1.4; }
+  .chapter { padding: 40px 0 24px; }
+  h3 { font-size: 19px; }
+  .site-pair { gap: 8px; }
+  .workflow { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .table-scroll table { min-width: 540px; }
+  :is(figure, .table-scroll) + h3 { margin-top: 48px; }
+}
+
+@media (min-width: 701px) {
+  .project-cover + .chapter { padding-block: 34px 89px; }
+  #project-video { margin-top: clamp(48px, 5.2vw, 72px); }
+  .results { padding-bottom: 98px; }
+  .results h2 span { display: block; }
+  .results figure + figure { margin-top: 88px; }
+}
