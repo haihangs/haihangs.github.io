@@ -15,7 +15,7 @@
   }
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const followTimeMs = 110
+  const followTimeMs = 80
   let x, y, targetX, targetY, lastTime, frame
 
   function paint() {

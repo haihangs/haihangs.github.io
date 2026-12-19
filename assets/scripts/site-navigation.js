@@ -21,7 +21,10 @@
     veil?.remove()
     veil = null
   }
-  window.addEventListener('pagehide', clear)
+  // Keep the outgoing page covered until the browser has actually replaced it.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) clear()
+  })
 
   let entry
   try {
@@ -35,10 +38,14 @@
       clearTimeout(timeout)
       document.removeEventListener(readyEvent, reveal)
       if (veil !== arrival || leaving) return
-      const fade = arrival.animate([{opacity: 1}, {opacity: 0}], {
-        duration: reduced.matches ? 0 : 540, easing: 'ease-out', fill: 'forwards'
-      })
-      fade.finished.then(() => arrival.remove(), () => arrival.remove())
+      // Give the opaque arrival frame a paint opportunity before fading it.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (veil !== arrival || leaving) return
+        const fade = arrival.animate([{opacity: 1}, {opacity: 0}], {
+          duration: reduced.matches ? 0 : 540, easing: 'ease-out', fill: 'forwards'
+        })
+        fade.finished.then(() => arrival.remove(), () => arrival.remove())
+      }))
     }
     document.addEventListener(readyEvent, reveal, {once: true})
   }
@@ -54,8 +61,9 @@
     event.preventDefault()
     if (leaving) return
     leaving = true
+    const opacity = veil?.isConnected ? Number(getComputedStyle(veil).opacity) : 0
     const departure = cover()
-    await departure.animate([{opacity: 0}, {opacity: 1}], {
+    await departure.animate([{opacity}, {opacity: 1}], {
       duration: 360, easing: 'ease-in-out', fill: 'forwards'
     }).finished
     if (veil !== departure) return
